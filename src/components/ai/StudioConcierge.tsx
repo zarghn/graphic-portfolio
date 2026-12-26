@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useChat } from "@ai-sdk/react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, CornerDownLeft, X } from "lucide-react";
+import { CornerDownLeft, X } from "lucide-react";
 import { RiveEmblem } from "@/components/creative/RiveEmblem";
 import { KeymodeArtSwitch } from "@/components/ui/KeymodeArtSwitch";
 import { modalFade } from "@/lib/motion/transitions";
@@ -16,13 +16,13 @@ interface StudioConciergeProps {
 }
 
 const SUGGESTIONS = [
-  "سلام! لیست همه پروژه‌ها رو بگو",
-  "پروژه‌های گرافیکی و برندینگ چیا هستن؟",
+  "List all portfolio projects",
+  "Tell me about Graphic Design & Branding",
   "Compare Keymode's dark & light art directions",
   "Tell me about Paint & Photography",
 ];
 
-export function StudioConcierge({ open, onClose, onJumpToUx }: StudioConciergeProps) {
+export function StudioConcierge({ open, onClose }: StudioConciergeProps) {
   const [previewArt, setPreviewArt] = useState<KeymodeArtDirection>("dark");
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -80,7 +80,7 @@ export function StudioConcierge({ open, onClose, onJumpToUx }: StudioConciergePr
                     Studio Concierge
                   </h2>
                   <p className="mt-1 font-mono text-[10px] tracking-[0.14em] uppercase text-parchment/55">
-                    All Projects · FA / EN · RAG + OpenAI
+                    All Projects · RAG + OpenAI
                   </p>
                 </div>
               </div>
@@ -94,21 +94,23 @@ export function StudioConcierge({ open, onClose, onJumpToUx }: StudioConciergePr
               </button>
             </header>
 
-            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+            <div
+              ref={listRef}
+              className="flex-1 space-y-3 overflow-y-auto px-5 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            >
               {messages.length === 0 ? (
                 <div className="space-y-4">
                   <p className="text-sm leading-relaxed text-parchment/75">
-                    Ask in English or Persian about any project across Graphic Design, UI/UX,
-                    Digital &amp; Traditional Painting, Photography, tech stack, or contact info.
+                    Ask about any project across Graphic Design, UI/UX, Digital &amp; Traditional
+                    Painting, Photography, tech stack, or contact details.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {SUGGESTIONS.map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
-                        dir="auto"
                         onClick={() => void append({ role: "user", content: prompt })}
-                        className="rounded-full border border-brass/25 bg-white/[0.03] px-3 py-1.5 text-xs text-parchment/85 transition hover:border-brass hover:bg-brass/10"
+                        className="rounded-full border border-brass/25 bg-white/[0.03] px-3 py-1.5 text-left text-xs text-parchment/85 transition hover:border-brass hover:bg-brass/10"
                       >
                         {prompt}
                       </button>
@@ -120,7 +122,6 @@ export function StudioConcierge({ open, onClose, onJumpToUx }: StudioConciergePr
                 messages.map((m) => (
                   <div
                     key={m.id}
-                    dir="auto"
                     className={`rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
                       m.role === "user"
                         ? "ml-8 border border-brass/30 bg-brass/15 text-parchment"
@@ -143,10 +144,9 @@ export function StudioConcierge({ open, onClose, onJumpToUx }: StudioConciergePr
               <form onSubmit={handleSubmit} className="flex items-center gap-2">
                 <input
                   ref={inputRef}
-                  dir="auto"
                   value={input}
                   onChange={handleInputChange}
-                  placeholder="سلام! درباره هر پروژه‌ای بپرس (Graphic, UI/UX, Paint, Photo)..."
+                  placeholder="Ask about any project (Graphic, UI/UX, Paint, Photo)..."
                   className="h-10 flex-1 rounded-xl border border-brass/25 bg-black/45 px-3.5 text-sm text-parchment placeholder:text-parchment/40 focus:border-brass focus:outline-none"
                 />
                 <button
@@ -159,22 +159,9 @@ export function StudioConcierge({ open, onClose, onJumpToUx }: StudioConciergePr
                 </button>
               </form>
 
-              {onJumpToUx && (
-                <div className="mt-2.5 flex items-center justify-between text-[11px] text-parchment/55">
-                  <span className="font-mono">Press ⌘K / Ctrl+K anytime</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onJumpToUx(0);
-                    }}
-                    className="inline-flex items-center gap-1 font-mono text-brass hover:underline"
-                  >
-                    Open Keymode Case Study
-                    <ArrowUpRight className="h-3 w-3" />
-                  </button>
-                </div>
-              )}
+              <div className="mt-2 text-[11px] text-parchment/50">
+                <span className="font-mono">Press ⌘K / Ctrl+K anytime</span>
+              </div>
             </footer>
           </motion.section>
         </motion.div>
