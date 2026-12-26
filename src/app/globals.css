@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #120b07;
+  --color-parchment: #f0dfc4;
+  --color-brass: #d4a657;
+  --color-oxblood: #541016;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #120b07;
+  color: #f0dfc4;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}

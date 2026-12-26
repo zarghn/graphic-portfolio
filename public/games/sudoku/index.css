@@ -1,0 +1,193 @@
+@font-face {
+  font-family: "GillSansUltraBold";
+  src: url(font/GillSansUltraBold.ttf) format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  background-color: #5a2b00;
+  color: #62350f;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "GillSansUltraBold";
+}
+header {
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  margin: -2rem;
+  padding: 0;
+}
+.title {
+  font-size: 5rem;
+  color: #cfa25e;
+  margin-left: 12rem;
+}
+
+.levels {
+  margin: 0 12rem;
+  cursor: pointer;
+  color: #e3cea4;
+  display: flex;
+  font-size: 3rem;
+  gap: 4.1rem;
+  font-family: "GillSansUltraBold";
+}
+.levels :hover {
+  color: #b4805a;
+  transition:
+    background-color 0.4s ease,
+    color 0.3s ease;
+}
+main {
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #cfa25e;
+  box-shadow: 0.01rem 0rem 2rem 1rem #00000050;
+  height: 40rem;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8rem;
+  width: fixed;
+}
+
+.main-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: #e3cea4;
+  margin-top: 3rem;
+  margin-bottom: 3.3rem;
+  border-radius: 3rem;
+  overflow: hidden;
+}
+
+.main-table td {
+  width: 55px;
+  height: 45px;
+  border: 0.2rem solid #62350f;
+  font-family: "GillSansUltraBold";
+  FONT-SIZE: 2rem;
+    vertical-align: middle;
+  text-align: center;
+  transition: background-color 0.3s ease;
+
+}
+
+.main-table td:nth-child(3n) {
+  border-right: 16px solid #62350f;
+}
+.main-table td:nth-child(1) {
+  border-left: 16px solid #62350f;
+  
+}
+.main-table tr:nth-child(3n) td {
+  border-bottom: 16px solid #62350f;
+}
+.main-table tr:nth-child(1) td {
+  border-top: 16px solid #62350f;
+}
+.main-table tr:first-child td:first-child {
+  border-radius: 3rem 0 0 0;
+}
+.main-table tr:first-child td:last-child {
+  border-radius: 0 3rem 0 0;
+}
+.main-table tr:last-child td:first-child {
+  border-radius: 0 0 0 3rem;
+}
+.main-table tr:last-child td:last-child {
+  border-radius: 0 0 3rem 0;
+}
+.controls h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  margin-left: -1.1rem;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+.numbers button {
+  background-color: #e3cea4;
+  color: #62350f;
+  border: 0.01rem solid #e3cea4;
+  border-radius: 4rem;
+  width: 5rem;
+  height: 5rem;
+  font-size: 3.6rem;
+  font-family: "GillSansUltraBold";
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -0.09rem;
+}
+.numbers button:hover {
+  background-color: #62350f;
+  color: #e3cea4;
+  transition:
+    background-color 0.4s ease,
+    color 0.3s ease;
+  border: none;
+}
+
+.buttonss {
+  flex-direction: column;
+  display: flex;
+  gap: 2rem;
+}
+
+.reset,
+.check,
+.erase {
+  font-family: "GillSansUltraBold";
+  align-items: center;
+  background-color: #966935;
+  color: #fff1d6;
+  border: 0.04rem solid #966935;
+  font-size: 6rem;
+  width: 30rem;
+
+  cursor: pointer;
+  border-radius: 2rem;
+  flex-direction: column;
+  display: flex;
+}
+.check {
+  font-size: 5.6rem;
+}
+.reset {
+  font-size: 6.7rem;
+}
+.erase:hover {
+  background-color: #62350f;
+  color: #cfa25e;
+  border: none;
+  transition:
+    background-color 0.4s ease,
+    color 0.3s ease;
+}
+.reset:hover {
+  background-color: #62350f;
+  color: #cfa25e;
+  border: none;
+  transition:
+    background-color 0.4s ease,
+    color 0.3s ease;
+}
+.check:hover {
+  background-color: #62350f;
+  color: #cfa25e;
+  border: none;
+  transition:
+    background-color 0.4s ease,
+    color 0.3s ease;
+}

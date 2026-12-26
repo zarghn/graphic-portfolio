@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+dist-prototypes/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+AGENTS.md
+.env
+.env.local
+.env*.local
+.DS_Store
+*.log

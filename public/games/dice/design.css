@@ -1,0 +1,12 @@
+@font-face{font-family:GSX;src:url(../../assets/fonts/g-bdedbd3e76.woff2)}*{margin:0;padding:0;box-sizing:border-box}html,body{width:1366px;height:768px;overflow:hidden;position:relative}button,input{font:inherit;color:inherit;border:0;cursor:pointer}@font-face{font-family:GSX,GS;src:url(font/GillSansUltraBold.ttf)}body{background:linear-gradient(to bottom right,#d0c84d,#3fa87b);font-family:Colak,'Titan One',GSX,GS,'Cooper Black';color:#084513;text-transform:none}
+.title{position:absolute;top:36px;left:0;width:1366px;text-align:center;white-space:pre;font-size:126px;line-height:150px;letter-spacing:4px;-webkit-text-stroke:24px #c5dda8;paint-order:stroke fill}
+main{position:absolute;left:190px;top:216px;width:987px;height:492px}
+.player{position:absolute;top:0;width:494px;height:492px;background:linear-gradient(160deg,#c9dda8,#64d6bd)}.p1{left:0;border-radius:50px 0 0 50px;--x:182px}.p2{left:493px;border-radius:0 50px 50px 0;--x:306px}
+.p-active{background:linear-gradient(135deg,#def257,#a9ee8e)}.p-winner{background:#084513;color:#c5dda8}
+.player>*{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap;text-align:center}
+.name{top:50px;font-size:48px;font-weight:400;text-transform:uppercase;letter-spacing:3px}.name span{color:#41805a;font-size:36px;margin-left:14px}
+.score{top:122px;font-size:150px;line-height:170px}.right{top:308px;width:228px;height:128px;border-radius:40px;background:#408059;color:#c5dda8;font-size:76px;line-height:128px}
+.dice{position:absolute;left:434px;top:153px;width:118px;height:108px;z-index:2}.hidden{display:none}
+.btn{position:absolute;left:384px;width:219px;border-radius:30px;background:#ffffff73;font-size:34px;color:#084513;text-transform:uppercase;z-index:2;display:flex;align-items:center;justify-content:center;gap:6px}
+.btnNew{top:48px;height:70px;text-transform:none;align-items:flex-end;padding-bottom:10px}.btnNew::before{content:"🔄";position:absolute;top:-30px;font-size:50px}
+.btnRoll{top:309px;height:60px}.btnHold{top:381px;height:57px}.btn span{font-size:52px;line-height:1}.title{white-space:nowrap!important;font-size:118px!important;word-spacing:normal}.btn{white-space:nowrap}.btnNew{font-size:28px!important}.btnNew::before{font-size:40px;top:-26px}.name{font-size:44px!important}
