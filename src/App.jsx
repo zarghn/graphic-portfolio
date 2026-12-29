@@ -65,7 +65,7 @@ export default function App() {
         import("./ui/exhibitions/campaigns/index.js").then((m) => m.mountCampaignExhibitions()),
         import("./ui/exhibitions/paint/index.js").then((m) => m.mountPaintExhibition()),
         import("./ui/exhibitions/photography/index.js").then((m) => m.mountPhotographyExhibition()),
-      ]).catch((err) => console.warn("[Hannibal] Lazy exhibition chunk error:", err));
+      ]).catch((err) => console.error("[Hannibal] Exhibition chunk error:", err));
     };
 
     initStudioCore({
@@ -88,7 +88,7 @@ export default function App() {
       },
     });
 
-    window.addEventListener("pointerdown", loadExhibitionChunks, { once: true, passive: true });
+    loadExhibitionChunks();
 
     window.__HANNIBAL_STUDIO__ = {
       quality,
