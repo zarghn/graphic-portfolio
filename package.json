@@ -1,48 +1,25 @@
 {
   "name": "graphic-world-hannibal-studio",
-  "version": "2.0.0",
+  "version": "4.1.0",
   "private": true,
-  "description": "Interactive 3D studio portfolio built with Next.js, Three.js, GSAP, Motion, Rive, and a RAG-backed studio concierge.",
+  "type": "module",
+  "description": "Modular Vite + React + Three.js 3D Hannibal Graphic Atelier portfolio deployed on Cloudflare Workers.",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "dev:prototypes": "vite --config vite.config.ts",
-    "test:unit": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e": "playwright test",
-    "audit:lh": "lhci autorun"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "optimize:assets": "node scripts/optimize-assets.mjs",
+    "deploy": "vite build && wrangler deploy"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^1.3.22",
-    "@ai-sdk/react": "^1.2.12",
-    "@opennextjs/cloudflare": "^1.21.2",
-    "@rive-app/react-canvas": "^4.21.4",
-    "ai": "^4.3.16",
-    "gsap": "^3.13.0",
-    "lucide-react": "^0.511.0",
-    "motion": "^12.12.1",
-    "next": "^16.1.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "three": "^0.176.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "0.128.0"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.14.0",
-    "@playwright/test": "^1.52.0",
-    "@tailwindcss/postcss": "^4.1.7",
-    "@types/node": "^22.15.18",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.4",
-    "@types/three": "^0.176.0",
-    "eslint": "^9.27.0",
-    "eslint-config-next": "^16.1.0",
-    "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3",
-    "vite": "^6.4.6",
-    "vitest": "^3.1.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.33.5",
+    "vite": "^6.0.0",
     "wrangler": "^4.177.0"
   }
 }

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0204" />
+  <title>Hannibal</title>
+  <meta name="description" content="Hannibal: an interactive 3D studio portfolio covering graphic design, UI/UX design, painting and photography." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hannibal — Graphic Atelier" />
+  <meta property="og:description" content="An interactive 3D studio portfolio: graphic design, UI/UX design, painting and photography." />
+  <meta name="twitter:card" content="summary" />
+  <link id="hannibal-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L52 35 L42 50 H22 L12 35 Z' fill='%23d92638'/%3E%3Cpath d='M32 4 V31' stroke='%23120406' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='33' r='5.5' fill='%23120406'/%3E%3Crect x='20' y='54' width='24' height='6' rx='3' fill='%23b8212f'/%3E%3C/svg%3E" />
+</head>
+<body>
+  
+<div class="font-preloader" aria-hidden="true">
+    <span style="font-family:'Bebas Neue';font-weight:400;">BRAND IDENTITY CAMPAIGNS DIGITAL PRINT</span>
+    <span style="font-family:'Cormorant Garamond';font-weight:600;">DATE OF BIRTH CITIZEN CODE NAME</span>
+    <span style="font-family:'Cormorant Garamond';font-weight:700;">ERAD HONARBAN HOMA DUBAI</span>
+    <span style="font-family:'Caveat';font-weight:600;">Curated Approved Featured</span>
+    <span style="font-family:'Playfair Display';font-weight:700;">Hannibal Archive</span>
+  </div>
+
+  <!-- Phase 01: Main 3D Studio Viewport -->
+  <main id="app" aria-label="Graphic World Interactive 3D Studio Desk">
+    <canvas id="studio-canvas" aria-label="Cinematic three-quarter 3D studio desk with six portfolio disciplines and an archive drawer"></canvas>
+    <div id="dossier-scene-focus" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="night-tint" aria-hidden="true"></div>
+    <div id="print-fade" aria-hidden="true"></div>
+    <div id="film-grain" aria-hidden="true"></div>
+
+    <!-- Subtle Editorial Whisper Mark -->
+    <div id="brand-whisper" aria-label="Hannibal — Graphic Atelier">
+      <span class="hb-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M18.6 2.8a2.1 2.1 0 0 1 2.9 2.9L11.6 15.6l-3.2-3.2L18.6 2.8Z" fill="#b8212f"/><path d="M10.1 14.1l-1.7-1.7" stroke="#f6e8d4" stroke-width="1.4" stroke-linecap="round"/><path d="M8.4 12.4c-2.2.3-3.6 1.8-4 4.1-.2 1.2-.9 2.1-1.7 2.8 1.9.8 4.5.8 6.4-.5 1.5-1 2.3-2.4 2.5-3.4l-3.2-3Z" fill="#e03a47"/></svg></span>
+      <span class="mark">Hannibal</span>
+      <span class="label">Graphic Atelier</span>
+    </div>
+
+    <!-- Subtle Lighting Mode Toggle -->
+    <button id="lighting-toggle" class="lamp-off" type="button" aria-label="Toggle reading lamp" aria-pressed="false">
+      <svg class="lamp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2v1"/><path d="M5.6 10.5a6.5 6.5 0 1 1 12.8 0c0 2.3-1.4 3.8-2.4 5.2a1.6 1.6 0 0 1-1.3.8H9.3a1.6 1.6 0 0 1-1.3-.8c-1-1.4-2.4-2.9-2.4-5.2Z"/>
+      </svg>
+      <span id="lighting-label">Lamp Off</span>
+      <span class="lamp-track" aria-hidden="true"><span class="lamp-knob"></span></span>
+    </button>
+    <div id="drawer-controls" aria-label="Archive navigation">
+      <span class="drawer-prompt">ARCHIVE · SELECT A FOLDER</span>
+      <button id="photography-reel-open" class="archive-btn" type="button" hidden style="display:none">Open Photography Reel →</button>
+      <button id="paint-folder-open" class="archive-btn" type="button" hidden style="display:none">Open Paint Folder →</button>
+      <button id="drawer-return-studio" class="archive-btn" type="button" aria-label="Close the archive drawer and return to the studio">← Return to Studio</button>
+    </div>
+
+    <!-- Accessible Keyboard Navigation -->
+    <nav class="sr-only" aria-label="Portfolio Disciplines">
+      <button type="button" data-disc="0">01 Graphic Design</button>
+      <button type="button" data-disc="1">02 UI / UX Design</button>
+      <button type="button" data-disc="4">03 Paint</button>
+      <button type="button" data-disc="3">04 Photography</button>
+    </nav>
+
+    <nav class="sr-only" aria-label="Graphic Design Archive Dossiers">
+      <button type="button" data-sr-folder="folder-01" data-sr-category="brand-identity">01 Brand Identity</button>
+      <button type="button" data-sr-folder="folder-02" data-sr-category="advertising-campaigns">02 Advertising &amp; Campaigns</button>
+      <button type="button" data-sr-folder="folder-03" data-sr-category="social-media">03 Social Media</button>
+    </nav>
+    <!-- Loader -->
+    <div id="loader" aria-live="polite">
+      <div class="loader-mark"><svg viewBox='0 0 24 24' width='16' height='16' fill='none' aria-hidden='true' style='display:inline-block;vertical-align:middle'><path d='M18.6 2.8a2.1 2.1 0 0 1 2.9 2.9L11.6 15.6l-3.2-3.2L18.6 2.8Z' fill='#b8212f'/><path d='M10.1 14.1l-1.7-1.7' stroke='#f6e8d4' stroke-width='1.4' stroke-linecap='round'/><path d='M8.4 12.4c-2.2.3-3.6 1.8-4 4.1-.2 1.2-.9 2.1-1.7 2.8 1.9.8 4.5.8 6.4-.5 1.5-1 2.3-2.4 2.5-3.4l-3.2-3Z' fill='#e03a47'/></svg></div>
+      <div class="loader-sub">Illuminating The Studio</div>
+    </div>
+  </main>
+
+  <!-- Phase 03: Open Two-Page Manila Archive Folder on the Live 3D Studio Desk -->
+  <section id="dossier-view" aria-hidden="true" role="region" aria-label="Open Double-Spread Portfolio Folder on Studio Desk">
+    <header class="dossier-hud">
+      <div class="archive-brand-pill" aria-hidden="true">
+        <span class="mark">H.</span>
+        <span class="label" id="dossier-brand-label">Hannibal · Brand Identity Dossier</span>
+      </div>
+      <div class="archive-actions">
+        <button id="dossier-back-drawer" class="archive-btn" type="button" aria-label="Return to Archive Drawer">
+          ← Return to Drawer
+        </button>
+        <button id="dossier-back-studio" class="archive-btn" type="button" aria-label="Return to Studio Desk">
+          Studio Desk
+        </button>
+      </div>
+    </header>
+
+    <div id="dossier-stage" aria-label="Interactive open two-page manila folder resting on studio desk">
+      <div id="dossier-transform">
+        <div class="open-folder-shell" id="dossier-folder">
+          <!-- Dossier tabs sit underneath the page edges in the same projection. -->
+          <div class="spread-stage">
+            <div class="dossier-tabs" id="dossier-tabs" role="tablist" aria-label="Dossier spreads"></div>
+            <div class="spread-half left" id="spread-left"></div>
+            <div class="spread-half right" id="spread-right"></div>
+
+            <div class="spread-flip-shadow" id="spread-flip-shadow" aria-hidden="true"></div>
+
+            <button class="corner-turn-btn left" id="corner-prev" type="button" title="Previous Spread" aria-label="Turn to previous spread">‹</button>
+            <button class="corner-turn-btn right" id="corner-next" type="button" title="Next Spread" aria-label="Turn to next spread">›</button>
+          </div>
+
+        </div>
+      </div>
+      <div class="spread-flip-leaf" id="spread-flip-leaf" aria-hidden="true" inert>
+        <div class="moving-dossier-tabs" id="moving-dossier-tabs"></div>
+        <div class="spread-leaf-face front" id="spread-leaf-front"></div>
+        <div class="spread-leaf-face back" id="spread-leaf-back"></div>
+      </div>
+    </div>
+
+    <div class="dossier-hint" id="dossier-hint" aria-hidden="true">
+      Scroll to Zoom Folder · Drag to Pan · Use Tabs or Arrows to Turn Pages
+    </div>
+
+    <div class="dossier-dock" role="toolbar" aria-label="Folder spread and zoom controls">
+      <button id="dossier-prev" class="dock-btn" type="button" aria-label="Previous spread">
+        ‹ <span class="btn-lbl">Prev</span>
+      </button>
+      <span class="dock-readout" id="dossier-page-counter">01 / 05</span>
+      <button id="dossier-next" class="dock-btn" type="button" aria-label="Next spread">
+        <span class="btn-lbl">Next</span> ›
+      </button>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button id="dossier-zoom-out" class="dock-btn icon-only" type="button" aria-label="Zoom out">−</button>
+      <span class="dock-readout" id="dossier-zoom-readout">100%</span>
+      <button id="dossier-zoom-in" class="dock-btn icon-only" type="button" aria-label="Zoom in">+</button>
+      <button id="dossier-zoom-reset" class="dock-btn" type="button" aria-label="Reset zoom and position">Fit</button>
+    </div>
+  </section>
+
+
+  <!-- Awwwards Floating Brand Exhibition Window (All Brand Plates Together in One Curated Bento Wall) -->
+  <div id="exhibition-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full Brand Identity Exhibition Window">
+    <div class="exhibition-window" id="exhibition-window">
+      <header class="ex-header">
+        <div class="ex-header-brand">
+          <div class="ex-logo-badge" id="ex-logo-badge">
+            <img id="ex-logo-img" src="" alt="" />
+          </div>
+          <div class="ex-brand-text">
+            <strong id="ex-header-title">HOMA SHOES</strong>
+            <small id="ex-header-sub">BI-01 · FASHION &amp; TEXTILES</small>
+          </div>
+        </div>
+
+        <nav class="ex-switcher" id="ex-switcher" aria-label="Switch brand identity"></nav>
+
+        <button id="ex-close" class="ex-close-btn" type="button" aria-label="Close exhibition window">
+          <span>ESC</span> · Close ×
+        </button>
+        <div class="ex-progress-track" aria-hidden="true">
+          <div class="ex-progress-fill" id="ex-progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="ex-scroll" id="ex-scroll">
+        <div id="ex-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 2: Cinema Focus Loupe (Full-Viewport Single Plate Zoom over Exhibition Window) -->
+  <div id="focus-loupe" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full-resolution plate viewer">
+    <div class="loupe-top">
+      <span class="loupe-caption" id="loupe-caption">01 / 06 · Plate Caption</span>
+      <button id="loupe-close" class="ex-close-btn" type="button" aria-label="Back to exhibition">Back to Grid ×</button>
+    </div>
+    <div class="loupe-stage">
+      <button id="loupe-prev" class="loupe-nav prev" type="button" aria-label="Previous plate">‹</button>
+      <div class="loupe-frame">
+        <img id="loupe-img" src="" alt="" />
+      </div>
+      <button id="loupe-next" class="loupe-nav next" type="button" aria-label="Next plate">›</button>
+    </div>
+    <div class="loupe-hint">Use ← → Arrow Keys to Browse · Click Outside or Press ESC to Return to All Plates</div>
+  </div>
+
+  <div id="error-banner" role="alert"></div>
+
+  <button id="contact-toggle" type="button" aria-haspopup="dialog" aria-controls="contact-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span><i class="ct-ping" aria-hidden="true"></i></button>
+
+    <div id="react-root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
